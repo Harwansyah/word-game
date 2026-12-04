@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KATA KILAT — Game Kata Bahasa Indonesia</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="papan">
+
+  <!-- LAYAR JUDUL + CARA MAIN -->
+  <section id="layar-mulai" class="layar aktif">
+    <h1 class="judul">KATA KILAT</h1>
+    <p class="tagline">Susun kata Bahasa Indonesia secepat kilat — sebelum waktu habis!</p>
+
+    <div class="panel cara-main">
+      <h2>Cara Main</h2>
+      <ol>
+        <li>Klik ubin huruf di rak (atau ketik di keyboard) untuk menyusun kata.</li>
+        <li>Tekan <b>Kirim</b> atau <b>Enter</b>. Kata harus ada di kamus dan minimal 3 huruf.</li>
+        <li>Kata benar memakai hurufnya — huruf baru langsung jatuh mengisi rak.</li>
+        <li>Waktu: <b>90 detik</b>. Kata makin panjang makin besar poinnya.</li>
+      </ol>
+      <h2>Twist-nya: Huruf Emas &amp; Kombo</h2>
+      <p><span class="contoh-emas">A</span> <b>Huruf Emas</b> menggandakan poin kata yang memakainya.
+      Kata benar beruntun menaikkan <b>Kombo sampai x5</b> — satu kata salah memutus kombo.
+      Rak selalu dibuat dari huruf sebuah kata asli, jadi selalu ada kata yang bisa dibentuk.</p>
+      <h2>Kontrol</h2>
+      <p class="kontrol">Klik ubin / ketik huruf — pilih huruf &nbsp;·&nbsp; <b>Enter</b> — kirim kata &nbsp;·&nbsp; <b>Backspace</b> — hapus huruf terakhir &nbsp;·&nbsp; <b>Esc</b> — batalkan kata</p>
+    </div>
+
+    <button id="btn-mulai" class="tombol besar">MULAI MAIN</button>
+    <p class="terbaik">Skor terbaikmu: <span id="terbaik-mulai">0</span></p>
+  </section>
+
+  <!-- LAYAR MAIN -->
+  <section id="layar-main" class="layar">
+    <div class="hud">
+      <div class="hud-item"><span class="label">SKOR</span><span id="skor" class="nilai">0</span></div>
+      <div class="hud-item tengah">
+        <span class="label">WAKTU</span><span id="waktu" class="nilai">01:30</span>
+        <div class="bar-luar"><div id="bar-waktu" class="bar-dalam"></div></div>
+      </div>
+      <div class="hud-item"><span class="label">KATA</span><span id="jumlah-kata" class="nilai">0</span></div>
+    </div>
+    <div id="kombo" class="kombo"></div>
+
+    <div id="kata-susun" class="kata-susun kosong">—</div>
+    <div id="umpan" class="umpan baik">Susun kata dari rak huruf, lalu tekan Kirim!</div>
+
+    <div id="rak" class="rak" aria-label="Rak huruf"></div>
+
+    <div class="aksi">
+      <button id="btn-kirim" class="tombol">Kirim ⏎</button>
+      <button id="btn-hapus" class="tombol sekunder">Hapus</button>
+      <button id="btn-acak" class="tombol sekunder">Acak Rak</button>
+      <button id="btn-suara" class="tombol sekunder">Suara: Hidup</button>
+    </div>
+
+    <div class="panel daftar">
+      <h2>Kata yang sudah ditemukan</h2>
+      <ul id="daftar-kata"></ul>
+    </div>
+  </section>
+
+  <!-- LAYAR SELESAI -->
+  <section id="layar-selesai" class="layar">
+    <h1 class="judul kecil">WAKTU HABIS!</h1>
+    <div id="rekor-baru" class="rekor">SKOR TERBAIK BARU!</div>
+    <div class="panel hasil">
+      <div class="skor-besar"><span class="label">SKOR AKHIR</span><span id="skor-akhir" class="nilai besar">0</span></div>
+      <div class="statistik">
+        <div><span class="label">Kata ditemukan</span><span id="kata-akhir" class="nilai">0</span></div>
+        <div><span class="label">Kata terpanjang</span><span id="panjang-akhir" class="nilai">—</span></div>
+        <div><span class="label">Skor terbaik</span><span id="terbaik-akhir" class="nilai">0</span></div>
+      </div>
+      <h2>Kata-katamu</h2>
+      <ul id="daftar-akhir" class="daftar-kata-akhir"></ul>
+    </div>
+    <div class="aksi tengah">
+      <button id="btn-ulang" class="tombol besar">MAIN LAGI</button>
+      <button id="btn-judul" class="tombol sekunder">Kembali ke Judul</button>
+    </div>
+  </section>
+
+  <footer>KATA KILAT — game kata Bahasa Indonesia · 90 detik · Huruf Emas x2 · Kombo sampai x5</footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
